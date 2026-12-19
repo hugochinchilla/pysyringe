@@ -9,6 +9,11 @@ Releases are published to PyPI by `.github/workflows/publish.yml` when a
 
 CI verifies both before building and fails the publish if either is wrong.
 
+Uploads use PyPI trusted publishing, so no API token is stored in the
+repository. The trusted publisher is configured once on PyPI, under the
+project's *Publishing* settings: owner `hugochinchilla`, repository
+`pysyringe`, workflow `publish.yml`, no environment.
+
 ## Steps
 
 Pick the target version `X.Y.Z` (no `v` prefix here — the prefix is only
