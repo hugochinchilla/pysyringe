@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # Lets pypa/gh-action-pypi-publish use PyPI trusted publishing (OIDC)
+      # instead of a long-lived API token.
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -71,5 +74,3 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@v1.12.4
-        with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
